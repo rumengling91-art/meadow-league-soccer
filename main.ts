@@ -1,3 +1,10 @@
+// Meadow League Soccer — make.fun entrypoint.
+//
+// This file is the entrypoint that hands the game in: it copies the playable
+// game/ folder and the screenshots/ renders into the output directory, then
+// writes dossier.json there using buildDossier from the vendored
+// vendor/makefun-game.ts library, so the judge can read the entry's summary.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
