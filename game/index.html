@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meadow League Soccer — Foxes vs Herons</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🦊</span>
+      <div>
+        <h1>Meadow League Soccer</h1>
+        <p>Foxes vs Herons &middot; a complete match, offline, in your browser</p>
+      </div>
+    </div>
+    <div class="scoreboard" role="status" aria-label="Scoreboard">
+      <div class="team home"><span class="dot home-dot"></span><span class="team-name">Meadow Foxes</span><span class="score" id="scoreHome">0</span></div>
+      <div class="clock"><span id="clock">02:00</span><span class="clock-label">2:00 match</span></div>
+      <div class="team away"><span class="score" id="scoreAway">0</span><span class="team-name">River Herons</span><span class="dot away-dot"></span></div>
+    </div>
+  </header>
+
+  <div class="pitch-wrap">
+    <canvas id="pitch" width="960" height="600" tabindex="0" aria-label="Soccer pitch. Use W A S D or arrow keys to move, Space to shoot, X to pass."></canvas>
+    <div class="overlay" id="overlay">
+      <div class="overlay-card" id="overlayCard">
+        <h2 id="overlayTitle">Meadow League Soccer</h2>
+        <p id="overlayText">You are the Meadow Foxes (orange). Beat the River Herons in a 2-minute match.</p>
+        <div class="controls-grid">
+          <div><kbd>W A S D</kbd> / <kbd>↑ ← ↓ →</kbd><span>Move your player</span></div>
+          <div><kbd>Space</kbd><span>Shoot at goal</span></div>
+          <div><kbd>X</kbd><span>Pass to a teammate</span></div>
+          <div><kbd>Click</kbd><span>Switch to that teammate</span></div>
+          <div><kbd>P</kbd><span>Pause</span></div>
+          <div><kbd>R</kbd><span>Restart match</span></div>
+        </div>
+        <button id="startBtn" type="button">Kick off</button>
+        <p class="hint">Tip: get close, then tap Space. The nearest Fox to the ball is yours — the ring shows who.</p>
+      </div>
+    </div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </div>
+
+  <footer class="below">
+    <div class="stats" id="stats">Shots — Foxes 0 · Herons 0 &nbsp;|&nbsp; Possession — Foxes 50% · Herons 50%</div>
+    <div class="buttons">
+      <button id="pauseBtn" type="button">Pause (P)</button>
+      <button id="restartBtn" type="button">Restart (R)</button>
+      <button id="soundBtn" type="button" aria-pressed="true">Sound: on</button>
+    </div>
+  </footer>
+  <p class="foot-note">Original game, art and sounds made for the make.fun “Make the best soccer game” bounty. No network requests — everything on this page is local.</p>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

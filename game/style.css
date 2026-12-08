@@ -1,0 +1,87 @@
+:root {
+  --ink: #14261a;
+  --paper: #f6f1e3;
+  --green: #2e7d46;
+  --green-dark: #256b3a;
+  --orange: #e8722a;
+  --teal: #1f7a8c;
+  --gold: #f2b705;
+  --card: #fffdf6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #ffe9b0 0%, #ffd98a 34%, #9dc98f 34.2%, #7fb069 100%);
+  min-height: 100vh;
+}
+.shell { max-width: 1020px; margin: 0 auto; padding: 18px 16px 28px; }
+.topbar {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+  background: var(--card); border: 3px solid var(--ink); border-radius: 16px;
+  padding: 12px 16px; box-shadow: 5px 5px 0 var(--ink);
+}
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand-mark { font-size: 42px; line-height: 1; }
+.brand h1 { margin: 0; font-size: 26px; letter-spacing: .5px; }
+.brand p { margin: 2px 0 0; font-size: 13px; color: #5a6b5e; }
+.scoreboard {
+  display: flex; align-items: center; gap: 10px;
+  background: #14261a; color: #fff; border-radius: 12px; padding: 8px 12px;
+}
+.team { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.team-name { font-size: 14px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; }
+.home-dot { background: var(--orange); }
+.away-dot { background: #35b6cc; }
+.score { font-size: 30px; min-width: 30px; text-align: center; font-variant-numeric: tabular-nums; }
+.clock { text-align: center; border-left: 2px solid #ffffff44; border-right: 2px solid #ffffff44; padding: 0 12px; }
+.clock span:first-child { display: block; font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.clock-label { font-size: 10px; color: #cfe3d4; }
+.pitch-wrap { position: relative; margin-top: 14px; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; box-shadow: 5px 5px 0 var(--ink); background: var(--green); }
+canvas { display: block; width: 100%; height: auto; outline: none; cursor: crosshair; }
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 38, 26, .55); padding: 16px;
+}
+.overlay.hidden { display: none; }
+.overlay-card {
+  background: var(--card); border: 3px solid var(--ink); border-radius: 16px;
+  max-width: 560px; width: 100%; padding: 20px 22px; text-align: center; box-shadow: 6px 6px 0 var(--ink);
+}
+.overlay-card h2 { margin: 0 0 6px; font-size: 28px; }
+.overlay-card p { margin: 6px 0; }
+.controls-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; text-align: left;
+  margin: 14px 0; font-size: 14px;
+}
+.controls-grid div { display: flex; gap: 8px; align-items: baseline; }
+.controls-grid span { color: #5a6b5e; }
+kbd {
+  background: #14261a; color: #fff; border-radius: 6px; padding: 2px 7px;
+  font-family: inherit; font-size: 12px; white-space: nowrap;
+}
+button {
+  font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
+  background: var(--gold); color: var(--ink); border: 3px solid var(--ink); border-radius: 12px;
+  padding: 10px 18px; box-shadow: 3px 3px 0 var(--ink);
+}
+button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.hint { font-size: 13px; color: #5a6b5e; }
+.toast {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: #fff; font-weight: 800; font-size: 20px;
+  padding: 8px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.toast.show { opacity: 1; }
+.below { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; }
+.stats { background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+.buttons { display: flex; gap: 8px; }
+.buttons button { font-size: 13px; padding: 8px 12px; background: #fff; }
+.foot-note { font-size: 12px; color: #3d4a40; text-align: center; }
+@media (max-width: 640px) {
+  .brand h1 { font-size: 20px; }
+  .controls-grid { grid-template-columns: 1fr; }
+  .scoreboard { width: 100%; justify-content: center; }
+}
